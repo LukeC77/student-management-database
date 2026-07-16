@@ -1,0 +1,75 @@
+### 读取所有学生(返回空列表)
+GET http://localhost:8080/students
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "name": "张三",
+  "age": 20,
+  "gender": "男"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "name": "李娜",
+  "age": 25,
+  "gender": "女"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "name": "刘玲",
+  "age": 19,
+  "gender": "女"
+}
+
+
+### 读取所有学生
+GET http://localhost:8080/students
+
+### 读取一个不存在的学生
+GET http://localhost:8080/students/999
+
+### 修改一个学生信息(PUT方法客户端必须提交完整Student信息)
+PUT http://localhost:8080/students/2
+Content-Type: application/json
+
+{
+  "name": "李娜",
+  "age": 26,
+  "gender": "女"
+}
+
+
+### 读取一个学生
+GET http://localhost:8080/students/2
+
+
+### 删除一个学生
+DELETE http://localhost:8080/students/1
+
+
+### 读取所有学生
+GET http://localhost:8080/students
+
+
+### 删除一个学生(不存在的学生ID),返回false
+DELETE http://localhost:8080/students/1
+
+### 修改一个不存在的学生，返回null
+PUT http://localhost:8080/students/999
+Content-Type: application/json
+
+{
+  "name": "不存在的学生",
+  "age": 30,
+  "gender": "男"
+}
