@@ -1,11 +1,42 @@
 package com.yifan.student.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+
 public class StudentUpdateDTO {
+
+    @NotBlank(message = "学生学号不能为空")
+    @Size(max = 50, message = "学生学号长度不能超过50个字符")
+    private String studentNumber; // 学生学号, Not NULL, Unique
+
+    @NotBlank(message = "学生姓名不能为空")
+    @Size(max = 50, message = "学生姓名长度不能超过50个字符")
     private String name;//学生姓名
+
+    @NotNull(message = "学生年龄不能为空")
+    @Min(value = 1, message = "学生年龄不能小于1")
+    @Max(value = 150, message = "学生年龄不能大于150")
     private Integer age;//学生年龄
-    private String gender; //学生性别
+    
+    @NotNull(message = "学生性别不能为空")
+    private Boolean isMale; //学生性别
+
+    @Size(max = 100, message = "班级名称长度不能超过100个字符")
+    private String className; //学生班级
 
     public StudentUpdateDTO() {
+    }
+
+    public String getStudentNumber() {
+        return studentNumber;
+    }
+
+    public void setStudentNumber(String studentNumber) {
+        this.studentNumber = studentNumber;
     }
 
     public String getName() {
@@ -24,11 +55,19 @@ public class StudentUpdateDTO {
         this.age = age;
     }
 
-    public String getGender() {
-        return gender;
+    public Boolean getIsMale() {
+        return isMale;
     }
 
-    public void setGender(String gender) {
-        this.gender = gender;
+    public void setIsMale(Boolean isMale) {
+        this.isMale = isMale;
+    }
+
+    public String getClassName() {
+        return className;
+    }
+
+    public void setClassName(String className) {
+        this.className = className;
     }
 }

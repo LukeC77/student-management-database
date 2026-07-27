@@ -11,18 +11,26 @@ import com.yifan.student.common.Result; // 导入 Result 类，这样我们就�
 import java.util.List; // 导入 List 类，这样我们就可以在这个控制器中使用 List 对象了。
 import java.util.stream.Collectors; // 导入 Collectors 类，这样我们就可以在这个控制器中使用 Collectors.toList() 方法了。
 
+import jakarta.validation.Valid; // 导入 Valid 注解，这样我们就可以在这个控制器中使用 @Valid 注解了。
+
 @RestController
 @RequestMapping("/students") // 这个注解表示这个控制器的所有请求路径都会以 /students 开头。
 public class StudentController {
 
     private final StudentService studentService;
 
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
     private StudentVO convertToVO(Student student) {
         StudentVO vo = new StudentVO();
         vo.setId(student.getId());
+        vo.setStudentNumber(student.getStudentNumber());
         vo.setName(student.getName());
         vo.setAge(student.getAge());
-        vo.setGender(student.getGender());
+        vo.setIsMale(student.getIsMale());
+        vo.setClassName(student.getClassName());
         return vo;
     }
 
@@ -32,9 +40,7 @@ public class StudentController {
                 .collect(Collectors.toList());
     }
 
-    public StudentController(StudentService studentService) {
-        this.studentService = studentService;
-    }
+
 
     @GetMapping
     public Result<List<StudentVO>> listAllStudents() {
@@ -44,8 +50,14 @@ public class StudentController {
     }
 
     @PostMapping
-    public Result<StudentVO> create(@RequestBody StudentCreateDTO dto) {
+    public Result<StudentVO> create(@Valid @RequestBody StudentCreateDTO dto) {
         Student student = studentService.create(dto);
+
+        if (student == null) {
+            return Result.fail("failed to create student, " +
+                "student number may already exist");
+        }
+
         StudentVO studentVO = convertToVO(student);
         return Result.success(studentVO);
 
@@ -62,7 +74,8 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public Result<StudentVO> update(@PathVariable Long id, @RequestBody StudentUpdateDTO dto) {
+    public Result<StudentVO> update(@PathVariable Long id, 
+                                    @Valid @RequestBody StudentUpdateDTO dto) {
         Student student = studentService.update(id, dto);
         if (student == null) {
             return Result.fail("student not found");

@@ -1,0 +1,222 @@
+### 读取所有学生(返回空列表)
+GET http://localhost:8080/students
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260001",
+  "name": "张三",
+  "age": 20,
+  "isMale": true,
+  "className": "计算机1班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260002",
+  "name": "李娜",
+  "age": 25,
+  "isMale": false,
+  "className": "计算机1班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260003",
+  "name": "刘玲",
+  "age": 19,
+  "isMale": false,
+  "className": "计算机2班"
+}
+
+
+### 读取所有学生
+GET http://localhost:8080/students
+
+### 读取一个不存在的学生
+GET http://localhost:8080/students/999
+
+### 修改一个学生信息(PUT方法客户端必须提交完整Student信息)
+PUT http://localhost:8080/students/2
+Content-Type: application/json
+
+{
+  "studentNumber": "20260002",
+  "name": "李娜",
+  "age": 9,
+  "isMale": false,
+  "className": "计算机1班"
+}
+
+
+### 读取一个学生
+GET http://localhost:8080/students/2
+
+### 创建一个学生，但是student_number重复，返回null
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260001",
+  "name": "王五",
+  "age": 22,
+  "isMale": true,
+  "className": "计算机3班"
+}
+
+
+### 删除一个学生
+DELETE http://localhost:8080/students/1
+
+
+### 读取所有学生
+GET http://localhost:8080/students
+
+
+### 删除一个学生(不存在的学生ID),返回false
+DELETE http://localhost:8080/students/1
+
+### 查询已经删除的学生，返回null
+GET http://localhost:8080/students/1
+
+### 修改一个不存在的学生，返回null
+PUT http://localhost:8080/students/999
+Content-Type: application/json
+
+{
+  "studentNumber": "20260099",
+  "name": "不存在的学生",
+  "age": 30,
+  "isMale": true,
+  "className": "不存在的班级"
+}
+
+### 删除一个已经删除的学生, 返回500
+DELETE http://localhost:8080/students/1
+
+### 修改一个已经删除的学生，返回500，student not found
+PUT http://localhost:8080/students/1
+Content-Type: application/json
+
+{
+  "studentNumber": "20260001",
+  "name": "张三",
+  "age": 21,
+  "isMale": true,
+  "className": "计算机1班"
+}
+
+### 修改一个学生，但是student_number重复， 报错
+PUT http://localhost:8080/students/2
+Content-Type: application/json
+
+{
+  "studentNumber": "20260001",
+  "name": "李娜",
+  "age": 9,
+  "isMale": false,
+  "className": "计算机1班"
+}
+
+# 新增一个学生，但是学生编号为空
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+    "studentNumber": "",
+    "name": "赵六",
+    "age": 14,
+    "isMale": true,
+    "className": "计算机1班"
+}
+
+
+# 新增一个学生，但是学生姓名为空
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+    "studentNumber": "20260004",
+    "name": "",
+    "age": 14,
+    "isMale": true,
+    "className": "计算机1班"
+}
+
+# 新增一个学生，但是学生姓名超过50字符
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+    "studentNumber": "20260004",
+    "name": "这是一段超过五十个字符的学生姓名，这是一段超过五十个字符的学生姓名",
+    "age": 14,
+    "isMale": true,
+    "className": "计算机1班"
+}
+
+# 新增一个学生，但是学生年龄大于150
+POST http://localhost:8080/students
+Content-Type: application/json
+{
+    "studentNumber": "20260004",
+    "name": "赵六",
+    "age": 151,
+    "isMale": true,
+    "className": "计算机1班"
+}
+
+# 新增一个学生，但是学生年龄小于0
+POST http://localhost:8080/students
+Content-Type: application/json
+{
+    "studentNumber": "20260004",
+    "name": "赵六",
+    "age": -1,
+    "isMale": true,
+    "className": "计算机1班"
+}
+
+# 新增一个学生，但是学生年龄为空
+POST http://localhost:8080/students
+Content-Type: application/json
+{
+    "studentNumber": "20260004",
+    "name": "赵六",
+    "age": null,
+    "isMale": true,
+    "className": "计算机1班"
+}
+
+# 新增一个学生，但是学生性别为空
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+    "studentNumber": "20260004",
+    "name": "赵六",
+    "age": 14,
+    "isMale": null,
+    "className": "计算机1班"
+}
+
+# 新增一个学生，但是学生班级名称超过100字符
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+    "studentNumber": "20260004",
+    "name": "赵六",
+    "age": 14,
+    "isMale": true,
+    "className": "这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称"
+}
+
