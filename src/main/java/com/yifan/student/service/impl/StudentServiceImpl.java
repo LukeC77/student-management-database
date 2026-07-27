@@ -13,7 +13,6 @@ import com.yifan.student.dto.StudentUpdateDTO;
 
 import com.yifan.student.mapper.StudentMapper;
 
-import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 /**
  * 学生信息服务的内存实现。
  *
@@ -98,9 +97,10 @@ public class StudentServiceImpl implements StudentService {
 
     // ===== ServiceImpl 内部辅助方法 =====
     private boolean studentNumberExists(String studentNumber, Long excludeId) {
-        LambdaQueryWrapper<Student> wrapper = new LambdaQueryWrapper<>();
-        wrapper.eq(Student::getStudentNumber, studentNumber)
-               .ne(excludeId != null, Student::getId, excludeId); // 用于排除当前学生的 ID，避免在更新时误判
-        return studentMapper.selectCount(wrapper) > 0;
+        return studentMapper
+                .countOtherStudentByStudentNumber(
+                    studentNumber, 
+                    excludeId
+                ) > 0;    
     }
 }
