@@ -37,6 +37,120 @@ Content-Type: application/json
   "className": "计算机2班"
 }
 
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260004",
+  "name": "张伟",
+  "age": 25,
+  "isMale": true,
+  "className": "计算机2班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260005",
+  "name": "刘娜",
+  "age": 23,
+  "isMale": false,
+  "className": "计算机1班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260006",
+  "name": "李六",
+  "age": 23,
+  "isMale": true,
+  "className": "计算机2班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260007",
+  "name": "赵七",
+  "age": 21,
+  "isMale": true,
+  "className": "计算机1班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260008",
+  "name": "裴八",
+  "age": 18,
+  "isMale": false,
+  "className": "计算机2班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260009",
+  "name": "吴久",
+  "age": 19,
+  "isMale": false,
+  "className": "计算机1班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260010",
+  "name": "王实",
+  "age": 20,
+  "isMale": true,
+  "className": "计算机2班"
+}
+
+### 发送一个请求
+POST http://localhost:8080/students
+Content-Type: application/json
+
+{
+  "studentNumber": "20260011",
+  "name": "宵十一",
+  "age": 21,
+  "isMale": false,
+  "className": "计算机1班"
+}
+
+
+### 模糊查询学生的姓名
+GET http://localhost:8080/students?name=张
+
+### 模糊查询学生的姓名
+GET http://localhost:8080/students?name=娜
+
+### 查询学生的姓名
+GET http://localhost:8080/students?name=张三
+
+### 查询学生的姓名（不存在的学生）
+GET http://localhost:8080/students?name=不存在的学生
+
+### 精确查询班级
+GET http://localhost:8080/students?className=计算机2班
+
+### 姓名班级组合查询
+GET http://localhost:8080/students?name=张&className=计算机2班
 
 ### 读取所有学生
 GET http://localhost:8080/students
@@ -126,7 +240,7 @@ Content-Type: application/json
   "className": "计算机1班"
 }
 
-# 新增一个学生，但是学生编号为空
+### 新增一个学生，但是学生编号为空
 POST http://localhost:8080/students
 Content-Type: application/json
 
@@ -139,33 +253,34 @@ Content-Type: application/json
 }
 
 
-# 新增一个学生，但是学生姓名为空
+### 新增一个学生，但是学生姓名为空
 POST http://localhost:8080/students
 Content-Type: application/json
 
 {
-    "studentNumber": "20260004",
+    "studentNumber": "20260099",
     "name": "",
     "age": 14,
     "isMale": true,
     "className": "计算机1班"
 }
 
-# 新增一个学生，但是学生姓名超过50字符
+### 新增一个学生，但是学生姓名超过50字符
 POST http://localhost:8080/students
 Content-Type: application/json
 
 {
-    "studentNumber": "20260004",
-    "name": "这是一段超过五十个字符的学生姓名，这是一段超过五十个字符的学生姓名",
+    "studentNumber": "20260099",
+    "name": "这是一段超过五十个字符的学生姓名，这是一段超过五十个字符的学生姓名，这是一段超过五十个字符的学生姓名，这是一段超过五十个字符的学生姓名",
     "age": 14,
     "isMale": true,
     "className": "计算机1班"
 }
 
-# 新增一个学生，但是学生年龄大于150
+### 新增一个学生，但是学生年龄大于150
 POST http://localhost:8080/students
 Content-Type: application/json
+
 {
     "studentNumber": "20260004",
     "name": "赵六",
@@ -174,9 +289,10 @@ Content-Type: application/json
     "className": "计算机1班"
 }
 
-# 新增一个学生，但是学生年龄小于0
+### 新增一个学生，但是学生年龄小于0
 POST http://localhost:8080/students
 Content-Type: application/json
+
 {
     "studentNumber": "20260004",
     "name": "赵六",
@@ -185,9 +301,10 @@ Content-Type: application/json
     "className": "计算机1班"
 }
 
-# 新增一个学生，但是学生年龄为空
+### 新增一个学生，但是学生年龄为空
 POST http://localhost:8080/students
 Content-Type: application/json
+
 {
     "studentNumber": "20260004",
     "name": "赵六",
@@ -196,7 +313,7 @@ Content-Type: application/json
     "className": "计算机1班"
 }
 
-# 新增一个学生，但是学生性别为空
+### 新增一个学生，但是学生性别为空
 POST http://localhost:8080/students
 Content-Type: application/json
 
@@ -208,7 +325,7 @@ Content-Type: application/json
     "className": "计算机1班"
 }
 
-# 新增一个学生，但是学生班级名称超过100字符
+### 新增一个学生，但是学生班级名称超过100字符
 POST http://localhost:8080/students
 Content-Type: application/json
 
@@ -217,6 +334,14 @@ Content-Type: application/json
     "name": "赵六",
     "age": 14,
     "isMale": true,
-    "className": "这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称"
+    "className": "这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称，这是一段超过一百个字符的班级名称"
 }
 
+### 普通分页查询， 返回第1页，每页5条
+GET http://localhost:8080/students/page?pageNum=3&pageSize=5
+
+### 带有姓名模糊查询的分页查询，返回第1页，每页5条
+GET http://localhost:8080/students/page?pageNum=1&pageSize=5&name=张
+
+###带有班级精确查询的分页查询，返回第1页，每页5条
+GET http://localhost:8080/students/page?pageNum=1&pageSize=5&className=计算机2班

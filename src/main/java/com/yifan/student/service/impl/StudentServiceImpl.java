@@ -1,5 +1,6 @@
 package com.yifan.student.service.impl;
 
+import org.apache.ibatis.jdbc.SQL;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -12,6 +13,11 @@ import com.yifan.student.dto.StudentCreateDTO;
 import com.yifan.student.dto.StudentUpdateDTO;
 
 import com.yifan.student.mapper.StudentMapper;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+
+import com.yifan.student.common.BusinessException;
 
 /**
  * 学生信息服务的内存实现。
@@ -33,7 +39,7 @@ public class StudentServiceImpl implements StudentService {
 
         // 判断学号是否已经存在
         if (studentNumberExists(dto.getStudentNumber(), null)) {
-            return null; // 学号已存在，返回 null 表示创建失败
+            throw new BusinessException("student number already exists");
         }
 
         Student student = new Student();
@@ -54,10 +60,60 @@ public class StudentServiceImpl implements StudentService {
         return studentMapper.selectList(null);
     }
 
+    @Override
+    public List<Student> search(String name, String className) {
+        // 创建 LambdaQueryWrapper,这是 MyBatis-Plus 的查询条件构造器
+        // 可以理解为：SQL 条件构造器
+        LambdaQueryWrapper<Student> wrapper = new LambdaQueryWrapper<>();
+
+        wrapper.like(
+            name != null && !name.isEmpty(), // 是否添加这个条件。如果是true, 就会添加这个条件进SQL查询；如果是false, 就不会添加这个条件。
+            Student::getName, // 指定数据库表中的哪个字段
+            name // 查询什么内容
+        );
+
+        wrapper.eq(
+            className != null && !className.isEmpty(),
+            Student::getClassName,
+            className
+        );
+
+        return studentMapper.selectList(wrapper);
+    }
+
+    @Override
+    public Page<Student> page(int pageNum, int pageSize, String name,
+        String className
+    ) {
+        // 创建分页对象，指定当前页码和每页显示的记录数
+        Page<Student> page = new Page<>(pageNum, pageSize);
+
+        LambdaQueryWrapper<Student> wrapper = new LambdaQueryWrapper<>();
+
+        wrapper.like(
+            name != null && !name.isEmpty(),
+            Student::getName,
+            name
+        );
+
+        wrapper.eq(
+            className != null && !className.isEmpty(),
+            Student::getClassName,
+            className
+        );
+
+
+        return studentMapper.selectPage(page, wrapper);
+    }
+
     // selectById返回student对象，如果没有找到则返回null。
     @Override
     public Student getById(Long id) {
-        return studentMapper.selectById(id); // 使用 MyBatis 的 Mapper 查询数据。 
+        Student student = studentMapper.selectById(id); // 使用 MyBatis 的 Mapper 查询数据。 
+        if (student == null) {
+            throw new BusinessException("student not found"); // 学生不存在，抛出业务异常
+        }
+        return student; 
     }
 
     /**
@@ -68,11 +124,11 @@ public class StudentServiceImpl implements StudentService {
         Student old = getById(id);
 
         if (old == null) {
-            return null;
+            throw new BusinessException("student not found"); // 学生不存在，抛出业务异常
         }
 
         if (studentNumberExists(dto.getStudentNumber(), id)) {
-            return null; // 学号已存在，返回 null 表示更新失败
+            throw new BusinessException("student number already exists"); // 学号已存在，抛出业务异常
         }
 
         //创建新的学生对象，并将传入的 DTO 中的属性覆盖到旧的学生对象中

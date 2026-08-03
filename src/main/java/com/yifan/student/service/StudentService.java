@@ -3,6 +3,7 @@ package com.yifan.student.service;
 import com.yifan.student.entity.Student;
 import java.util.List;
 
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.yifan.student.dto.StudentCreateDTO;
 import com.yifan.student.dto.StudentUpdateDTO;
 
@@ -24,6 +25,31 @@ public interface StudentService {
      * @return 学生信息列表；没有数据时返回空列表
      */
     List<Student> listAll();
+
+    /**
+     * 查询指定学生信息。
+     *
+     * @param name 学生姓名，支持模糊查询，可为空
+     * @param className 班级名称，支持模糊查询，可为空
+     * @return 学生信息列表；没有数据时返回空列表
+     */   
+    List<Student> search(String name, String className);
+
+    /**
+     * 分页查询指定学生信息。
+     *
+     * @param pageNum 查询第几页，从 1 开始
+     * @param pageSize 每页显示多少条数据
+     * @param name 学生姓名，支持模糊查询，可为空
+     * @param className 班级名称，支持模糊查询，可为空
+     * @return 分页后的学生信息列表；没有数据时返回空列表
+     */   
+    Page<Student> page(
+        int pageNum, // 查询第几页
+        int pageSize, // 每页显示多少条数据
+        String name,
+        String className
+    );
 
     /**
      * 根据 ID 查询学生信息。
